@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Péter Kiripolszky</title>
+  <meta name="description" content="Péter Kiripolszky, computer science student at the Faculty of Informatics, Masaryk University.">
+  <meta name="theme-color" content="#5b2be0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b2be0'/%3E%3Cpath transform='translate(10.5 5) scale(.0806)' d='M0 0 108 108V55L163 0V215L53 108V215L0 275Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&display=swap" rel="stylesheet">
+  <style>
+    /* Palette: purple and white
+       purple  #5B2BE0   band, headings, links
+       white   #FFFFFF   page, text on purple
+       ink     #1E0B4A   body text
+       muted   #6E6496   dates, secondary text
+       line    #E9E3FA   rules                       */
+    :root {
+      --purple: #5b2be0;
+      --white: #ffffff;
+      --ink: #1e0b4a;
+      --muted: #6e6496;
+      --line: #e9e3fa;
+      --font: "Schibsted Grotesk", ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      --max: 960px;
+      --gutter: clamp(20px, 5vw, 40px);
+      --side: 13rem;      /* left column: section titles */
+      --date: 7.5rem;     /* date column inside rows */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font: 400 17px/1.6 var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--purple); color: var(--white); }
+
+    /* One container used by band, main and footer so every edge lines up */
+    .container { max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+
+    /* ---------- Band ---------- */
+    .band { background: var(--purple); color: var(--white); }
+    .band-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      padding-block: clamp(56px, 9vw, 96px) clamp(48px, 7vw, 72px);
+    }
+
+    h1 {
+      font-weight: 800;
+      font-size: clamp(2.7rem, 11.5vw, 6.25rem);
+      line-height: .9;
+      letter-spacing: -0.045em;
+      margin: 0;
+    }
+    h1 span { display: block; }
+    .role { font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.45; font-weight: 500; margin: 22px 0 0; }
+    .role span { display: block; opacity: .8; font-weight: 400; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: grid; place-items: center;
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--white); color: var(--purple);
+      text-decoration: none;
+      transition: transform .15s, background-color .15s;
+    }
+    .btn svg { width: 24px; height: 24px; fill: currentColor; }
+    .btn:hover { transform: translateY(-2px); background: #efeaff; }
+    .btn:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+    /* N logo */
+    .logo {
+      width: clamp(150px, 19vw, 200px); height: auto; display: block; fill: var(--white); margin-right: 8px;
+      transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+    }
+    .logo:hover { transform: rotate(-6deg) translateY(-6px) scale(1.03); }
+
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* ---------- Content: section title on the left, content on the right ---------- */
+    main { padding-block: 72px 16px; }
+    .block {
+      display: grid;
+      grid-template-columns: var(--side) 1fr;
+      gap: 0 32px;
+      padding-block: 36px;
+      border-top: 1px solid var(--line);
+    }
+    .block:first-child { border-top: 0; padding-top: 0; }
+    h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; color: var(--purple); margin: 0; line-height: 1.6; }
+
+    .about { font-size: 1.3rem; line-height: 1.5; margin: 0; max-width: 30em; }
+
+    .where { margin: 12px 0 0; color: var(--muted); }
+    .plain { margin: 0; }
+    .more { margin: 22px 0 0; font-weight: 500; }
+
+    .rows { margin: 0; padding: 0; list-style: none; display: grid; gap: 22px; }
+    .row { display: grid; grid-template-columns: var(--date) 1fr; gap: 0 24px; }
+    .row > :first-child { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+    .row h3 { font-size: 1.05rem; font-weight: 800; margin: 0; line-height: 1.5; }
+    .row p { margin: 0; }
+    .row .sub { color: var(--muted); margin-top: 2px; max-width: 34em; }
+
+    a { color: var(--purple); text-decoration: underline 2px; text-decoration-color: rgba(91,43,224,.35); text-underline-offset: 4px; }
+    a:hover { text-decoration-color: var(--purple); }
+    a:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 2px; }
+
+    footer { overflow: hidden; }
+    footer .container { padding-block: 0 clamp(24px, 5vw, 48px); }
+
+    /* Giant NFX wordmark that runs off the bottom of the page */
+    .wordmark {
+      font-weight: 800;
+      font-size: 42vw;
+      line-height: .74;
+      letter-spacing: -0.015em;
+      text-align: center;
+      color: var(--purple);
+      height: .52em;            /* crop the bottom of the letters */
+      margin-left: -0.015em;
+      white-space: nowrap;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .foot {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      color: var(--muted); font-size: 15px;
+    }
+
+    /* ---------- Tablet ---------- */
+    @media (max-width: 860px) {
+            .block { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 760px) {
+      .band-inner { grid-template-columns: 1fr; gap: 0; }
+      .logo { order: -1; width: 56px; margin: 0 0 28px; }
+    }
+
+    /* ---------- Phone ---------- */
+    @media (max-width: 520px) {
+      .row { grid-template-columns: 1fr; gap: 2px; }
+      .about { font-size: 1.15rem; }
+      main { padding-top: 48px; }
+      .block { padding-block: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .logo:hover { transform: none; } }
+
+    /* ---------- Print: one A4 page ---------- */
+    @media print {
+      @page { size: A4; margin: 0; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { font-size: 10.5pt; }
+      .container { max-width: none; padding-inline: 16mm; }
+      .band-inner { padding-block: 14mm 9mm; }
+      .logo, footer { display: none; }
+      .band-inner { grid-template-columns: 1fr; }
+      h1 { font-size: 3rem; }
+      .actions { margin-top: 14px; }
+      .actions { gap: 4px 20px; }
+      .btn { width: auto; height: auto; background: none !important; color: var(--white) !important; display: inline; font-size: 10pt; text-decoration: none; }
+      .btn svg { display: none; }
+      .btn .sr { position: static; width: auto; height: auto; clip-path: none; }
+      main { padding-block: 8mm 0; }
+      .block { padding-block: 5mm; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="band">
+    <div class="container band-inner">
+      <div>
+        <h1><span>Péter</span><span>Kiripolszky</span></h1>
+        <p class="role">Computer science student<span>Faculty of Informatics, Masaryk University</span></p>
+        <div class="actions">
+          <a class="btn email" title="Email" href="mailto:petikekiripolszky@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3-8-5.3ZM5.8 7 12 11.1 18.2 7H5.8Z"/></svg>
+          <span class="sr">Email petikekiripolszky@gmail.com</span>
+          </a>
+          <a class="btn" title="GitHub" href="https://github.com/nukefx">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span class="sr">GitHub</span>
+          </a>
+          <a class="btn" title="LinkedIn" href="https://www.linkedin.com/in/kiripolszky/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          <span class="sr">LinkedIn</span>
+          </a>
+        </div>
+      </div>
+      <svg class="logo" viewBox="0 0 163 275" role="img" aria-label="NFX logo"><path d="M0 0 108 108V55L163 0V215L53 108V215L0 275Z"/></svg>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="block">
+      <h2>About</h2>
+      <div>
+        <p class="about">I study computer science at Masaryk University and I'm working towards becoming a software developer. Right now I mostly write Python.</p>
+        <p class="where">Based in Brno, Czech Republic.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Projects</h2>
+      <div>
+      <ul class="rows">
+        <li class="row">
+          <span>2026</span>
+          <div>
+            <h3>Personal website</h3>
+            <p class="sub">This page. Hand-written HTML and CSS with no frameworks. Works on phones and desktops.</p>
+          </div>
+        </li>
+      </ul>
+      <p class="more"><a href="https://github.com/nukefx">See all my code on GitHub</a></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Skills</h2>
+      <ul class="rows">
+        <li class="row"><span>Main language</span><p>Python</p></li>
+        <li class="row"><span>Basics</span><p>Haskell, SQL, Assembly</p></li>
+        <li class="row"><span>Systems</span><p>Linux, macOS</p></li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Education</h2>
+      <ul class="rows">
+        <li class="row">
+          <span>2026 to now</span>
+          <div>
+            <h3>Computer Science, Bachelor's</h3>
+            <p class="sub">Faculty of Informatics, Masaryk University, Brno</p>
+          </div>
+        </li>
+        <li class="row">
+          <span>2022 to 2026</span>
+          <div>
+            <h3>Gymnázium</h3>
+            <p class="sub">Gymnázium Ármina Vámbéryho s VJM</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Interests</h2>
+      <p class="plain">Music production: guitar, piano, mixing and mastering.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <span>Péter Kiripolszky, 2026</span>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">NFX</div>
+  </footer>
+
+</body>
+</html>
